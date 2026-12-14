@@ -1,0 +1,6 @@
+{
+  "sweep_ef_search": [128, 256, 512, 1024, 2048, 4096],
+  "sweep_target_fractions": [0.01],
+  "split": "test",
+  "note": "Descriptive diagnosis on the test users. Nothing here changes a frozen setting or the planner. The efSearch sweep extends the section 7 grid (16 to 512) upward to see whether recall at 1% is limited by the search budget."
+}

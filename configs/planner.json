@@ -1,0 +1,14 @@
+{
+  "statistics_targets": [10, 100],
+  "rows_per_target": 300,
+  "analyze_seeds": [0, 1, 2, 3, 4],
+  "mcv_min_count": 2,
+  "mcv_ratio_to_average": 1.25,
+  "mcelem_per_target": 10,
+  "default_contain_selectivity": 0.005,
+  "conjunction_price_targets": [0.5, 0.1, 0.01],
+  "timing_calls": 200,
+  "timing_repeats": 7,
+  "timing_scale_factors": [1, 10, 100],
+  "note": "Statistics follow the PostgreSQL ANALYZE recipe: a row sample of 300 x target rows, up to target most common values, an equi-depth histogram with target buckets over the remaining values, and element frequencies for the category lists. Conjunctions multiply the two shares (independence)."
+}

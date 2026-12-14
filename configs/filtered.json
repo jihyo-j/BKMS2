@@ -1,0 +1,6 @@
+{
+  "filtered_hnsw_ef_search": [16, 32, 64, 128, 256, 512],
+  "filtered_ivf_nprobe": [4, 8, 16, 32, 64, 128],
+  "planner_methods": ["exact_prefilter", "hnsw_filtered"],
+  "note": "Filter-aware search added after proposal feedback. Same models, filters, query cohorts, timing protocol and validation rule as benchmark.py."
+}
