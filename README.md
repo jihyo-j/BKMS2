@@ -51,7 +51,7 @@ The category filters (28%–55% of the catalog) behave like the 50% price window
 
 </details>
 
-Latency depends on the machine. On another CPU the validation rule may freeze different settings. Recall, underfill and the data split do not depend on timing.
+Latency depends on the machine, so on another CPU the validation rule may freeze different settings. Values that do not depend on timing come out identical. A full rerun of this repository on a desktop CPU reproduced the Colab data split, the 1% efSearch sweep (recall 0.666 → 0.875), the q-error tables and the recall-by-depth bands exactly. On that faster machine, validation froze *s_min* = 0.28 instead of 0.5, and the planner again passed all 39 test cells.
 
 ## Run it
 
@@ -75,7 +75,13 @@ python run.py all --seeds 17   # one seed, about a third of the time
 
 The input data (≈ 670 MB) is downloaded from Hugging Face and checked against SHA-256 digests on the first run. Rerunning `data` skips files that are already there. `python run.py --help` lists the stages. You can run any of them on its own, in order, for example `python run.py report`.
 
-**Run time:** BPR training takes about 70 s per seed. Most of the run time goes to the search stages, which time every query three times.
+**Run time** for three seeds, measured on a desktop CPU (single search thread):
+
+| Stage | data | train | benchmark | filtered | planner | diagnose | report | total |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Minutes | ≈ 5 | ≈ 8 | 22 | 7 | 2 | 5 | < 1 | **≈ 50** |
+
+Allow more time on Colab. Its CPU answered each query about 1.5× slower than this machine. If a long benchmark run is interrupted, `python src/benchmark.py --seed <seed> --resume` keeps every filter that already finished.
 
 ## Pipeline
 
